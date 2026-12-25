@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para ti 🩵</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎁</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --rosa:#ff6b9d; --rosa-oscuro:#c44569; --crema:#fff5f7; --texto:#3d2b33;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Poppins',sans-serif;background:var(--crema);color:var(--texto);overflow-x:hidden}
+
+  /* Corazones flotando */
+  .corazones{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+  .corazones span{position:absolute;bottom:-40px;font-size:20px;opacity:.5;animation:subir linear infinite}
+  @keyframes subir{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+
+  section{position:relative;z-index:1;padding:60px 20px;max-width:900px;margin:0 auto}
+  h2{font-family:'Dancing Script',cursive;font-size:2.4rem;color:var(--rosa-oscuro);text-align:center;margin-bottom:28px}
+
+  /* Portada */
+  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+    background:linear-gradient(160deg,#ffd6e5,#ff9ebd 60%,#ff6b9d);max-width:none;color:#fff}
+  .hero h1{font-family:'Dancing Script',cursive;font-size:clamp(3rem,13vw,6rem);text-shadow:0 3px 12px rgba(0,0,0,.2)}
+  .hero p{font-weight:300;font-size:1.1rem;margin-top:10px}
+  .hero .flecha{margin-top:40px;font-size:2rem;animation:rebote 1.6s infinite}
+  @keyframes rebote{50%{transform:translateY(10px)}}
+
+  /* Contador */
+  .contador{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center}
+  .contador div{background:#fff;border-radius:16px;padding:16px 4px;box-shadow:0 6px 18px rgba(196,69,105,.15)}
+  .contador b{display:block;font-size:1.8rem;color:var(--rosa-oscuro)}
+  .contador small{font-size:.75rem;color:#888}
+  .desde{text-align:center;margin-top:14px;color:#777;font-size:.9rem}
+
+  /* Galería */
+  .galeria{columns:2;column-gap:12px}
+  .galeria figure{break-inside:avoid;margin-bottom:12px;border-radius:14px;overflow:hidden;
+    box-shadow:0 6px 18px rgba(0,0,0,.12);cursor:pointer;background:#fff;transition:transform .25s}
+  .galeria figure:hover{transform:scale(1.02)}
+  .galeria img{width:100%;display:block}
+  .galeria figcaption{padding:8px 10px;font-size:.8rem;text-align:center;color:#666}
+  @media(min-width:700px){.galeria{columns:3}}
+
+  /* Videos */
+  .videos{display:grid;gap:22px}
+  .videos video,.videos iframe{width:100%;border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,.18);background:#000;aspect-ratio:16/9}
+  .videos p{text-align:center;margin-top:8px;color:#666;font-size:.9rem}
+  @media(min-width:700px){.videos{grid-template-columns:1fr 1fr}}
+
+  /* Carta */
+  .carta{background:#fff;border-radius:20px;padding:32px 26px;box-shadow:0 10px 30px rgba(196,69,105,.18);
+    border-left:6px solid var(--rosa);white-space:pre-line;line-height:1.8;font-size:1.02rem}
+  .firma{font-family:'Dancing Script',cursive;font-size:1.8rem;color:var(--rosa-oscuro);text-align:right;margin-top:18px}
+
+  /* Lightbox */
+  #lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:99;padding:16px}
+  #lightbox.activo{display:flex}
+  #lightbox img{max-width:100%;max-height:90vh;border-radius:10px}
+  #cerrar{position:absolute;top:14px;right:20px;color:#fff;font-size:2.4rem;cursor:pointer}
+
+  footer{text-align:center;padding:40px 20px 60px;position:relative;z-index:1;color:var(--rosa-oscuro);font-family:'Dancing Script',cursive;font-size:1.8rem}
+  .aparece{opacity:0;transform:translateY(30px);transition:all .8s}
+  .aparece.visible{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<div class="corazones" id="corazones"></div>
+
+<section class="hero">
+  <h1 id="titulo">Para ti, mi amor 🩵</h1>
+  <p id="subtitulo">Un pedacito de nuestra historia</p>
+  <div class="flecha">↓</div>
+</section>
+
+<section class="aparece">
+  <h2>Nuestro tiempo juntos</h2>
+  <div class="contador">
+    <div><b id="c-anios">0</b><small>años</small></div>
+    <div><b id="c-meses">0</b><small>meses</small></div>
+    <div><b id="c-dias">0</b><small>días</small></div>
+    <div><b id="c-horas">0</b><small>horas</small></div>
+  </div>
+  <p class="desde" id="desde"></p>
+</section>
+
+<section class="aparece">
+  <h2>Nuestros recuerdos 📸</h2>
+  <div class="galeria" id="galeria"></div>
+</section>
+
+<section class="aparece" id="seccion-videos">
+  <h2>Momentos en video 🎬</h2>
+  <div class="videos" id="videos"></div>
+</section>
+
+<section class="aparece">
+  <h2>Cartica 💌</h2>
+  <div class="carta"><span id="carta"></span><div class="firma" id="firma"></div></div>
+</section>
+
+<footer>Te amo 🩵</footer>
+
+<div id="lightbox"><span id="cerrar">&times;</span><img id="lb-img" alt=""></div>
+
+<script>
+/* =====================================================
+   ✏️ EDITA SOLO ESTA PARTE
+   ===================================================== */
+const CONFIG = {
+  titulo: "Para ti, mi amor",
+  subtitulo: "Un pedacito de nuestra historia",
+
+  // Fecha en que empezaron (AAAA-MM-DD)
+  fechaInicio: "2024-11-11",
+
+  // Fotos: pon los archivos en la carpeta "fotos/"
+  fotos: [
+    { src: "fotos/foto1.png"},
+    { src: "fotos/foto1 (2).png"},
+    { src: "fotos/foto1 (3).png"},
+    { src: "fotos/foto1 (4).png"},
+    { src: "fotos/foto1 (5).png"},
+    { src: "fotos/foto1 (6).png"},
+    { src: "fotos/foto1 (7).png"},
+    { src: "fotos/foto1 (8).png"},
+    { src: "fotos/foto1 (9).png"},
+    { src: "fotos/foto1 (10).png"},
+    { src: "fotos/foto1 (11).png"},
+    { src: "fotos/foto1 (12).png"},
+    { src: "fotos/foto1 (13).png"},
+    { src: "fotos/foto1 (14).png"},
+    { src: "fotos/foto1 (15).png"},
+    { src: "fotos/foto1 (16).png"},
+    { src: "fotos/foto1 (17).png"},
+    { src: "fotos/foto1 (18).png"},
+    { src: "fotos/foto.png"},
+  ],
+
+  // Videos: archivos en la carpeta "videos/" (mp4, livianos)
+  // o un enlace de YouTube "no listado" con { youtube: "ID_DEL_VIDEO" }
+  videos: [
+
+  ],
+
+  carta: `Mi amor,
+
+Quiero desearte una feliz navidad, y darte las gracias por superar todos los retos que no han tocado a lo largo de este año.
+
+Que todo lo que la Dios te tenga destinado para este año sea algo hermoso y lleno de alegrias y paz para tu corazon.
+
+Te amo demasiado mi princesa.`,
+  firma: "Santi"
+};
+/* ===================================================== */
+
+// Textos
+document.getElementById('titulo').textContent = CONFIG.titulo;
+document.getElementById('subtitulo').textContent = CONFIG.subtitulo;
+document.getElementById('carta').textContent = CONFIG.carta;
+document.getElementById('firma').textContent = "— " + CONFIG.firma;
+document.title = CONFIG.titulo + " 🩵";
+
+// Contador
+const inicio = new Date(CONFIG.fechaInicio + "T00:00:00");
+document.getElementById('desde').textContent =
+  "Desde el " + inicio.toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'});
+function actualizar(){
+  const ahora = new Date();
+  let anios = ahora.getFullYear() - inicio.getFullYear();
+  let meses = ahora.getMonth() - inicio.getMonth();
+  let dias = ahora.getDate() - inicio.getDate();
+  if(dias < 0){ meses--; dias += new Date(ahora.getFullYear(), ahora.getMonth(), 0).getDate(); }
+  if(meses < 0){ anios--; meses += 12; }
+  document.getElementById('c-anios').textContent = Math.max(anios,0);
+  document.getElementById('c-meses').textContent = Math.max(meses,0);
+  document.getElementById('c-dias').textContent = Math.max(dias,0);
+  document.getElementById('c-horas').textContent = ahora.getHours();
+}
+actualizar(); setInterval(actualizar, 60000);
+
+// Galería
+const galeria = document.getElementById('galeria');
+CONFIG.fotos.forEach(f=>{
+  const fig = document.createElement('figure');
+  fig.innerHTML = `<img src="${f.src}" alt="${f.texto||''}" loading="lazy">` +
+                  (f.texto ? `<figcaption>${f.texto}</figcaption>` : '');
+  fig.onclick = ()=>{ document.getElementById('lb-img').src = f.src;
+                      document.getElementById('lightbox').classList.add('activo'); };
+  galeria.appendChild(fig);
+});
+document.getElementById('lightbox').onclick = e=>{
+  if(e.target.id !== 'lb-img') e.currentTarget.classList.remove('activo');
+};
+
+// Videos
+const cont = document.getElementById('videos');
+if(!CONFIG.videos.length) document.getElementById('seccion-videos').remove();
+CONFIG.videos.forEach(v=>{
+  const d = document.createElement('div');
+  d.innerHTML = v.youtube
+    ? `<iframe src="https://www.youtube.com/embed/${v.youtube}" allowfullscreen></iframe>`
+    : `<video src="${v.src}" controls playsinline preload="metadata"></video>`;
+  if(v.texto) d.innerHTML += `<p>${v.texto}</p>`;
+  cont.appendChild(d);
+});
+
+// Corazones flotantes
+const cor = document.getElementById('corazones');
+const emojis = ['🎄','💖','💕','💗','🌸','❄️'];
+for(let i=0;i<18;i++){
+  const s = document.createElement('span');
+  s.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+  s.style.left = Math.random()*100 + '%';
+  s.style.fontSize = (14 + Math.random()*20) + 'px';
+  s.style.animationDuration = (8 + Math.random()*10) + 's';
+  s.style.animationDelay = (Math.random()*10) + 's';
+  cor.appendChild(s);
+}
+
+// Aparecer al hacer scroll
+const obs = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); }),{threshold:.12});
+document.querySelectorAll('.aparece').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
